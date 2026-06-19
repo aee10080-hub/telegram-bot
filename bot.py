@@ -1,6 +1,7 @@
+import os
+import logging
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
-import logging
 
 # ---------------- LOGGING ----------------
 logging.basicConfig(
@@ -9,7 +10,12 @@ logging.basicConfig(
 )
 
 # ---------------- BOT TOKEN ----------------
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
+print("DEBUG TOKEN:", BOT_TOKEN)
+
+if not BOT_TOKEN:
+    raise Exception("BOT_TOKEN is missing in environment variables")
 
 # ---------------- EXAM LINK ----------------
 EXAM_LINK = "https://practiceonly7.netlify.app"
